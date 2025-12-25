@@ -1,0 +1,5 @@
+[gd_scene load_steps=2 format=3 uid="uid://cvd2mliu3qv5t"]
+
+[ext_resource type="PackedScene" uid="uid://cbwlfs8fvfrsq" path="res://assets/Rig_Medium_General.glb" id="1_3dvp6"]
+
+[node name="Rig_Medium_General" instance=ExtResource("1_3dvp6")]

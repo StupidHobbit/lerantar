@@ -1,0 +1,51 @@
+[gd_scene load_steps=10 format=3 uid="uid://cq5l5d5p5hsju"]
+
+[ext_resource type="Script" uid="uid://ckswsl14kqr46" path="res://levels/level.gd" id="1_gmgay"]
+[ext_resource type="PackedScene" uid="uid://07d0q40mxfpr" path="res://units/knight.tscn" id="1_x25rp"]
+[ext_resource type="PackedScene" uid="uid://cf7brgwaxlmud" path="res://addons/3d_rts_camera/rtscam.tscn" id="2_gmgay"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w7r7j"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_o6mel"]
+sky_material = SubResource("ProceduralSkyMaterial_w7r7j")
+
+[sub_resource type="Environment" id="Environment_e7anx"]
+background_mode = 2
+sky = SubResource("Sky_o6mel")
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ur00s"]
+albedo_color = Color(6.016344e-09, 0.26907006, 2.4065375e-07, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wndkh"]
+material = SubResource("StandardMaterial3D_ur00s")
+size = Vector2(200, 200)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_gmgay"]
+
+[node name="TestLevel" type="Node3D" node_paths=PackedStringArray("unit_to_order")]
+script = ExtResource("1_gmgay")
+unit_to_order = NodePath("Knight")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_e7anx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_wndkh")
+
+[node name="Knight" parent="." instance=ExtResource("1_x25rp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51901805, 0, 0.4792335)
+
+[node name="RTScamera" parent="." instance=ExtResource("2_gmgay")]
+camera_zoom_speed = 40.0
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("WorldBoundaryShape3D_gmgay")

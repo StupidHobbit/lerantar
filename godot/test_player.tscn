@@ -1,0 +1,18 @@
+[gd_scene load_steps=2 format=3 uid="uid://8cob0dg2vno"]
+
+[ext_resource type="Texture2D" uid="uid://bjixuinyscalk" path="res://icon.svg" id="1_erogg"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Player" type="Player" parent="."]
+_import_path = NodePath("")
+unique_name_in_owner = false
+process_mode = 0
+process_priority = 0
+process_physics_priority = 0
+process_thread_group = 0
+physics_interpolation_mode = 0
+auto_translate_mode = 0
+editor_description = ""
+texture = ExtResource("1_erogg")
+script = null

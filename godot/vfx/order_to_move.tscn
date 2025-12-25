@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://budvr08eqgjk4"]
+
+[ext_resource type="Texture2D" uid="uid://bjg3ak2dff11h" path="res://assets/icons/select.svg" id="1_p8sal"]
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_nkbgc"]
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vjrr4"]
+albedo_color = Color(1, 1, 1, 0)
+albedo_texture = ExtResource("1_p8sal")
+
+[sub_resource type="QuadMesh" id="QuadMesh_5co67"]
+material = SubResource("StandardMaterial3D_vjrr4")
+
+[node name="OrderToMove" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 0.011169873, 0.9999376, 0, -0.9999376, 0.011169873, 0, 0, 0)
+amount = 3
+process_material = SubResource("ParticleProcessMaterial_nkbgc")
+draw_pass_1 = SubResource("QuadMesh_5co67")
